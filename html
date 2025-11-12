@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Character Counter</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: #f9fafb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+
+    h1 {
+      color: #111827;
+      margin-bottom: 20px;
+    }
+
+    textarea {
+      width: 400px;
+      height: 150px;
+      padding: 12px;
+      font-size: 16px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      outline: none;
+      resize: none;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    textarea:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+
+    .counter {
+      margin-top: 10px;
+      font-size: 16px;
+      color: #374151;
+    }
+
+    .highlight {
+      color: #2563eb;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>📝 Live Character Counter</h1>
+  <textarea id="textInput" placeholder="Start typing here..."></textarea>
+  <div class="counter">Characters: <span id="charCount" class="highlight">0</span></div>
+
+  <script>
+    const textarea = document.getElementById("textInput");
+    const charCount = document.getElementById("charCount");
+
+    // Update character count live as user types
+    textarea.addEventListener("input", () => {
+      charCount.textContent = textarea.value.length;
+    });
+  </script>
+</body>
+</html>
